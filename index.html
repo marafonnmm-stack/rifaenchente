@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rifa Solidária - Apoio à Família Desabrigada</title>
+  <title>Rifa Solidária - Resultado Oficial do Sorteio!</title>
   <style>
     :root {
       --primary: #1e40af;
       --primary-light: #dbeafe;
-      --accent: #059669;
-      --accent-hover: #047857;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-bg: #fffbeb;
       --taken-bg: #fee2e2;
       --taken-text: #991b1b;
       --taken-border: #fca5a5;
@@ -31,7 +32,7 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
     header h1 { margin: 0 0 8px; font-size: 1.7rem; }
-    header p { margin: 0 auto; max-width: 600px; font-size: 1rem; opacity: 0.95; line-height: 1.4; }
+    header p { margin: 0 auto; max-width: 620px; font-size: 1rem; opacity: 0.95; line-height: 1.4; }
 
     .btn-exit {
       position: absolute;
@@ -45,49 +46,104 @@
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
     }
-    .btn-exit:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
+    .btn-exit:hover { background: rgba(255, 255, 255, 0.28); }
 
     .container { max-width: 980px; margin: 0 auto; padding: 20px 16px; }
 
-    .pix-box {
-      background: #ecfdf5;
-      border: 2px dashed #10b981;
-      border-radius: 12px;
-      padding: 16px;
+    /* Quadro de Honra Permanente na Página */
+    .winner-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
       margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.18);
+    }
+    .winner-banner-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .winner-badge {
+      background: var(--gold);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .winner-drawn-name {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #92400e;
+      margin: 4px 0 14px;
+      text-align: center;
+    }
+    .winner-drawn-name span {
+      background: #fde68a;
+      padding: 2px 14px;
+      border-radius: 8px;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+    }
+    .winners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 12px;
+      margin-bottom: 16px;
     }
-    .pix-info strong { color: #065f46; display: block; font-size: 1.05rem; margin-bottom: 4px; }
-    .pix-key {
-      font-family: monospace;
+    .winner-card {
       background: white;
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid #a7f3d0;
-      font-size: 0.95rem;
-      color: #047857;
-      word-break: break-all;
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
     }
-    .btn-copy {
-      background: var(--accent);
+    .winner-card .prize-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+    .winner-card .person-name {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .video-wrapper {
+      max-width: 420px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #f59e0b;
+      background: #000;
+    }
+    .video-wrapper video {
+      width: 100%;
+      max-height: 360px;
+      display: block;
+    }
+    .btn-reopen-celebration {
+      background: var(--gold-dark);
       color: white;
       border: none;
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: 8px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.85rem;
       cursor: pointer;
-      transition: 0.2s;
     }
-    .btn-copy:hover { background: var(--accent-hover); }
 
+    /* Abas */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -111,7 +167,7 @@
     .tab-title { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; }
     .tab-btn.active .tab-title { color: var(--primary); }
     .tab-prize { display: block; font-size: 1.2rem; font-weight: 800; color: var(--text); margin: 4px 0; }
-    .tab-price { display: inline-block; background: #fef3c7; color: #92400e; font-weight: 700; font-size: 0.85rem; padding: 2px 10px; border-radius: 99px; }
+    .tab-price { display: inline-block; background: #e2e8f0; color: #334155; font-weight: 700; font-size: 0.8rem; padding: 2px 10px; border-radius: 99px; }
 
     .toolbar {
       display: flex;
@@ -133,11 +189,6 @@
       border-radius: 8px;
       font-size: 1rem;
     }
-    .legend { display: flex; gap: 14px; font-size: 0.9rem; align-items: center; }
-    .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; margin-right: 5px; vertical-align: middle; }
-    .dot-free { background: #dcfce7; border: 1px solid #22c55e; }
-    .dot-taken { background: var(--taken-bg); border: 1px solid var(--taken-border); }
-
     .stats-bar {
       text-align: center;
       font-size: 0.95rem;
@@ -153,72 +204,154 @@
     }
 
     .name-card {
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
+      background: var(--taken-bg);
+      border: 1.5px solid var(--taken-border);
       border-radius: 10px;
       padding: 12px 8px;
       text-align: center;
-      cursor: pointer;
-      transition: transform 0.12s, box-shadow 0.12s;
-      user-select: none;
+      opacity: 0.9;
     }
-    .name-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    }
-    .name-card:not(.taken):hover { background: #dcfce7; }
-    .name-card .nome-rifa { display: block; font-weight: 700; font-size: 1rem; color: #14532d; }
-    .name-card .status-tag { display: block; font-size: 0.75rem; color: #16a34a; margin-top: 4px; font-weight: 600; }
+    .name-card .nome-rifa { display: block; font-weight: 700; font-size: 1rem; color: var(--taken-text); }
+    .name-card .status-tag { display: block; font-size: 0.75rem; color: var(--taken-text); margin-top: 4px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .name-card.taken {
-      background: var(--taken-bg);
-      border-color: var(--taken-border);
-      opacity: 0.92;
+    /* Destaque Dourado para o Nome Sorteado na Grade */
+    .name-card.winner-highlight {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2.5px solid var(--gold);
+      opacity: 1;
+      transform: scale(1.03);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
     }
-    .name-card.taken .nome-rifa { color: var(--taken-text); text-decoration: line-through; }
-    .name-card.taken .status-tag { color: var(--taken-text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .name-card.winner-highlight .nome-rifa { color: #78350f; font-size: 1.08rem; }
+    .name-card.winner-highlight .status-tag { color: #92400e; font-weight: 800; }
 
     .loader { text-align: center; padding: 40px; font-size: 1.1rem; color: var(--primary); font-weight: 600; }
 
-    /* Modais */
-    .modal-backdrop {
-      display: none;
+    /* TELA BOMBASTICA DE CELEBRAÇÃO (MODAL) */
+    .celebration-backdrop {
+      display: flex;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      padding: 14px;
+      z-index: 999;
+      overflow-y: auto;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: white;
-      border-radius: 16px;
-      max-width: 420px;
-      width: 100%;
-      padding: 24px;
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
-    }
-    .modal h2 { margin: 0 0 6px; font-size: 1.3rem; color: var(--primary); }
-    .modal.danger h2 { color: #b91c1c; }
-    .modal p { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
-    .form-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 1rem;
-    }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
-    .btn-cancel { background: #e2e8f0; color: #334155; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .btn-confirm { background: var(--primary); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .btn-danger { background: #dc2626; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .btn-confirm:disabled, .btn-danger:disabled { opacity: 0.6; cursor: wait; }
+    .celebration-backdrop.closed { display: none; }
 
-    /* Tela de Saída */
+    .celebration-modal {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-height: 94vh;
+      overflow-y: auto;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .celebration-tag {
+      display: inline-block;
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+      color: white;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 14px;
+      border-radius: 99px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .celebration-modal h2 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      color: #1e3a8a;
+    }
+    .drawn-pill {
+      display: inline-block;
+      background: #fef08a;
+      border: 2px dashed #d97706;
+      color: #78350f;
+      font-size: 1.7rem;
+      font-weight: 900;
+      padding: 4px 22px;
+      border-radius: 12px;
+      margin: 6px 0 14px;
+      letter-spacing: 1px;
+    }
+    .modal-winners-list {
+      text-align: left;
+      background: white;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .modal-winner-row {
+      padding: 6px 0;
+      border-bottom: 1px solid #fef3c7;
+    }
+    .modal-winner-row:last-child { border-bottom: none; }
+    .modal-winner-row small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+    }
+    .modal-winner-row strong {
+      font-size: 1.1rem;
+      color: #1e293b;
+    }
+    .modal-video-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #f59e0b;
+      background: #000;
+      margin-bottom: 16px;
+    }
+    .modal-video-box video {
+      width: 100%;
+      max-height: 290px;
+      display: block;
+    }
+    .btn-close-celebration {
+      width: 100%;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: white;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Confetes animados */
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      z-index: 1000;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
     .goodbye-screen {
       display: none;
       text-align: center;
@@ -235,117 +368,134 @@
 </head>
 <body>
 
+<!-- TELA BOMBASTICA DE CELEBRAÇÃO -->
+<div class="celebration-backdrop" id="celebrationModal">
+  <div class="celebration-modal">
+    <span class="celebration-tag">🎉 Sorteio Oficial Realizado!</span>
+    <h2>100% Vendida! O nome sorteado foi:</h2>
+    <div class="drawn-pill">🏆 CRISTINA</div>
+
+    <div class="modal-winners-list">
+      <div class="modal-winner-row">
+        <small>🎁 Prenda 1 • Air Fryer</small>
+        <strong id="modalGanhador1">Buscando ganhador(a)...</strong>
+      </div>
+      <div class="modal-winner-row">
+        <small>🎁 Prenda 2 • Conjunto de Panelas</small>
+        <strong id="modalGanhador2">Buscando ganhador(a)...</strong>
+      </div>
+    </div>
+
+    <div class="modal-video-box">
+      <video id="videoModal" controls playsinline preload="metadata">
+        <source src="assets/sorteio.mp4" type="video/mp4" />
+        Seu navegador não suporta a reprodução do vídeo.
+      </video>
+    </div>
+
+    <button class="btn-close-celebration" onclick="fecharCelebracao()">
+      Ver Cartela Completa e Resultado
+    </button>
+  </div>
+</div>
+
 <div id="appPrincipal">
   <header>
     <button class="btn-exit" onclick="sairDoSite()">✕ Sair / Fechar</button>
-    <h1>Rifa Solidária</h1>
-    <p>Toda a arrecadação será destinada para ajudar uma família desabrigada pelas chuvas. Escolha uma das prendas abaixo, selecione seu nome e participe!</p>
+    <h1>Rifa Solidária — Encerrada!</h1>
+    <p>Gratidão imensa a todos que participaram e ajudaram a Josiane a recomeçar! Todos os 200 nomes foram vendidos e o sorteio já foi realizado.</p>
   </header>
 
   <div class="container">
-    <div class="pix-box">
-      <div class="pix-info">
-        <strong>Pagamento via Pix — Valor: R$ 20,00 por nome</strong>
-        <span class="pix-key" id="pixDisplay"></span>
+    <!-- QUADRO DE HONRA PERMANENTE -->
+    <div class="winner-banner">
+      <div class="winner-banner-header">
+        <span class="winner-badge">🏆 Resultado Oficial</span>
+        <button class="btn-reopen-celebration" onclick="abrirCelebracao()">🎉 Abrir Tela de Comemoração</button>
       </div>
-      <button class="btn-copy" onclick="copiarPix()">Copiar Chave Pix</button>
+
+      <div class="winner-drawn-name">Nome sorteado: <span>CRISTINA</span></div>
+
+      <div class="winners-grid">
+        <div class="winner-card">
+          <span class="prize-label">🎁 Prenda 1 • Air Fryer</span>
+          <span class="person-name" id="bannerGanhador1">Carregando...</span>
+        </div>
+        <div class="winner-card">
+          <span class="prize-label">🎁 Prenda 2 • Conjunto de Panelas</span>
+          <span class="person-name" id="bannerGanhador2">Carregando...</span>
+        </div>
+      </div>
+
+      <div class="video-wrapper">
+        <video controls playsinline preload="metadata">
+          <source src="assets/sorteio.mp4" type="video/mp4" />
+          Seu navegador não suporta a reprodução do vídeo.
+        </video>
+      </div>
     </div>
 
     <div class="tabs">
       <button class="tab-btn active" id="tabPrenda1" onclick="trocarAba('Prenda1')">
         <span class="tab-title">Rifa 1 • Prenda 1</span>
         <span class="tab-prize">Air Fryer</span>
-        <span class="tab-price">R$ 20,00 cada nome</span>
+        <span class="tab-price">100% Vendida</span>
       </button>
       <button class="tab-btn" id="tabPrenda2" onclick="trocarAba('Prenda2')">
         <span class="tab-title">Rifa 2 • Prenda 2</span>
         <span class="tab-prize">Conjunto de Panelas</span>
-        <span class="tab-price">R$ 20,00 cada nome</span>
+        <span class="tab-price">100% Vendida</span>
       </button>
     </div>
 
     <div class="toolbar">
       <input type="text" id="buscaInput" class="search-input" placeholder="Buscar um nome na cartela..." oninput="renderizarCartela()" />
-      <div class="legend">
-        <span><i class="dot dot-free"></i>Disponível</span>
-        <span><i class="dot dot-taken"></i>Escolhido (clique p/ cancelar)</span>
-      </div>
     </div>
 
     <div class="stats-bar" id="statsBar">Carregando cartela...</div>
 
-    <div id="loader" class="loader">Carregando nomes atualizados...</div>
+    <div id="loader" class="loader">Carregando cartela oficial...</div>
     <div id="gridNomes" class="grid"></div>
   </div>
 </div>
 
-<!-- Tela de Saída caso o navegador bloqueie fechar a aba -->
 <div class="goodbye-screen" id="telaSaida">
   <h2>Muito obrigada pela sua solidariedade!</h2>
   <p>Você já pode fechar esta janela ou voltar para o WhatsApp.</p>
-  <button class="btn-confirm" onclick="voltarAoSite()">Voltar para a Rifa</button>
-</div>
-
-<!-- Modal de Reserva -->
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal">
-    <h2 id="modalTitulo">Reservar Nome</h2>
-    <p id="modalSubtitulo"></p>
-    <form id="formReserva" onsubmit="confirmarReserva(event)">
-      <div class="form-group">
-        <label for="inputComprador">Seu Nome Completo (Comprador)</label>
-        <input type="text" id="inputComprador" required placeholder="Ex: Maria da Silva" />
-      </div>
-      <div class="form-group">
-        <label for="inputTelefone">Seu WhatsApp (com DDD)</label>
-        <input type="tel" id="inputTelefone" required placeholder="Ex: (19) 99999-9999" />
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-cancel" onclick="fecharModal()">Cancelar</button>
-        <button type="submit" class="btn-confirm" id="btnSalvar">Confirmar Reserva</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Modal de Cancelamento -->
-<div class="modal-backdrop" id="modalCancelarBackdrop">
-  <div class="modal danger">
-    <h2 id="cancelTitulo">Cancelar Reserva</h2>
-    <p id="cancelSubtitulo"></p>
-    <form id="formCancelar" onsubmit="confirmarCancelamento(event)">
-      <div class="form-group">
-        <label for="inputCodigoCancel">Digite os 4 últimos dígitos do WhatsApp cadastrado:</label>
-        <input type="password" id="inputCodigoCancel" required placeholder="Ex: 9999" maxlength="10" />
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-cancel" onclick="fecharModalCancelar()">Voltar</button>
-        <button type="submit" class="btn-danger" id="btnCancelarReserva">Liberar Nome</button>
-      </div>
-    </form>
-  </div>
+  <button class="btn-close-celebration" style="max-width: 240px;" onclick="voltarAoSite()">Voltar para a Rifa</button>
 </div>
 
 <script>
-  // =========================================================================
-  // CONFIGURAÇÃO PRINCIPAL (EDITE A CHAVE PIX ABAIXO QUANDO ESTIVER PRONTA)
-  // =========================================================================
   const API_URL = "https://script.google.com/macros/s/AKfycbyR5SRykO5IoU11BVoiGALIyxTSLS0BKq1Vjr9Mnv4cS0cEET1W_-F5RxT4lt1dm6an9g/exec";
-  // const CHAVE_PIX = "COLE_SUA_CHAVE_PIX_AQUI";
-  const CHAVE_PIX = "28088250803";
-
-  // =========================================================================
-
-  document.getElementById("pixDisplay").textContent = CHAVE_PIX;
+  const NOME_SORTEADO = "Cristina";
 
   let dadosRifa = { Prenda1: [], Prenda2: [] };
   let abaAtual = "Prenda1";
-  let itemSelecionado = null;
 
-  const nomesPrendas = {
-    Prenda1: "Prenda 1: Air Fryer",
-    Prenda2: "Prenda 2: Conjunto de Panelas"
-  };
+  function lancarConfetes() {
+    const cores = ["#f59e0b", "#2563eb", "#10b981", "#ef4444", "#eab308"];
+    for (let i = 0; i < 65; i++) {
+      const conf = document.createElement("div");
+      conf.className = "confetti";
+      conf.style.left = Math.random() * 100 + "vw";
+      conf.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+      conf.style.animationDuration = (Math.random() * 2.5 + 2) + "s";
+      conf.style.animationDelay = (Math.random() * 0.8) + "s";
+      document.body.appendChild(conf);
+      setTimeout(() => conf.remove(), 5000);
+    }
+  }
+
+  function fecharCelebracao() {
+    const vid = document.getElementById("videoModal");
+    if (vid) vid.pause();
+    document.getElementById("celebrationModal").classList.add("closed");
+  }
+
+  function abrirCelebracao() {
+    document.getElementById("celebrationModal").classList.remove("closed");
+    lancarConfetes();
+  }
 
   function sairDoSite() {
     window.close();
@@ -358,10 +508,17 @@
     document.getElementById("appPrincipal").style.display = "block";
   }
 
-  function copiarPix() {
-    navigator.clipboard.writeText(CHAVE_PIX).then(() => {
-      alert("Chave Pix copiada! Agora é só colar no aplicativo do seu banco.");
-    });
+  function preencherGanhadores() {
+    const item1 = (dadosRifa.Prenda1 || []).find(i => i.nomeRifa.toLowerCase() === NOME_SORTEADO.toLowerCase());
+    const item2 = (dadosRifa.Prenda2 || []).find(i => i.nomeRifa.toLowerCase() === NOME_SORTEADO.toLowerCase());
+
+    const g1 = item1 && item1.comprador ? item1.comprador : "Não identificado";
+    const g2 = item2 && item2.comprador ? item2.comprador : "Não identificado";
+
+    document.getElementById("modalGanhador1").textContent = "🎉 " + g1;
+    document.getElementById("modalGanhador2").textContent = "🎉 " + g2;
+    document.getElementById("bannerGanhador1").textContent = "🎉 " + g1;
+    document.getElementById("bannerGanhador2").textContent = "🎉 " + g2;
   }
 
   async function carregarDados() {
@@ -371,6 +528,7 @@
       const resp = await fetch(API_URL);
       dadosRifa = await resp.json();
       document.getElementById("loader").style.display = "none";
+      preencherGanhadores();
       renderizarCartela();
     } catch (err) {
       document.getElementById("loader").textContent = "Erro ao carregar a cartela. Atualize a página.";
@@ -390,144 +548,36 @@
     const grid = document.getElementById("gridNomes");
     grid.innerHTML = "";
 
-    const livres = lista.filter(i => i.status === "Livre").length;
-    const vendidos = lista.length - livres;
+    const tituloAba = abaAtual === "Prenda1" ? "Prenda 1: Air Fryer" : "Prenda 2: Conjunto de Panelas";
     document.getElementById("statsBar").textContent =
-      `${nomesPrendas[abaAtual]} — ${livres} nomes disponíveis | ${vendidos} já escolhidos`;
+      `${tituloAba} — Rifa Encerrada (${lista.length} nomes vendidos)`;
 
     const filtrados = lista.filter(item =>
       item.nomeRifa.toLowerCase().includes(termo)
     );
 
     filtrados.forEach(item => {
+      const ehGanhador = item.nomeRifa.toLowerCase() === NOME_SORTEADO.toLowerCase();
       const card = document.createElement("div");
-      const ocupado = item.status !== "Livre";
-      card.className = "name-card" + (ocupado ? " taken" : "");
+      card.className = "name-card" + (ehGanhador ? " winner-highlight" : "");
 
       const spanNome = document.createElement("span");
       spanNome.className = "nome-rifa";
-      spanNome.textContent = item.nomeRifa;
+      spanNome.textContent = (ehGanhador ? "🏆 " : "") + item.nomeRifa;
 
       const spanStatus = document.createElement("span");
       spanStatus.className = "status-tag";
-      spanStatus.textContent = ocupado ? `Por: ${item.comprador || "Reservado"}` : "Disponível • R$ 20";
+      spanStatus.textContent = ehGanhador
+        ? `GANHADOR(A): ${item.comprador}`
+        : `Por: ${item.comprador || "Reservado"}`;
 
       card.appendChild(spanNome);
       card.appendChild(spanStatus);
-
-      if (!ocupado) {
-        card.onclick = () => abrirModal(item);
-      } else {
-        card.onclick = () => abrirModalCancelar(item);
-      }
       grid.appendChild(card);
     });
   }
 
-  function abrirModal(item) {
-    itemSelecionado = item;
-    document.getElementById("modalTitulo").textContent = `Reservar "${item.nomeRifa}"`;
-    document.getElementById("modalSubtitulo").textContent = `${nomesPrendas[abaAtual]} — Valor: R$ 20,00`;
-    document.getElementById("inputComprador").value = "";
-    document.getElementById("inputTelefone").value = "";
-    document.getElementById("modalBackdrop").classList.add("open");
-  }
-
-  function fecharModal() {
-    document.getElementById("modalBackdrop").classList.remove("open");
-    itemSelecionado = null;
-  }
-
-  function abrirModalCancelar(item) {
-    itemSelecionado = item;
-    document.getElementById("cancelTitulo").textContent = `Cancelar "${item.nomeRifa}"?`;
-    document.getElementById("cancelSubtitulo").textContent = `Reservado por ${item.comprador}. Para liberar este nome novamente na cartela, confirme abaixo:`;
-    document.getElementById("inputCodigoCancel").value = "";
-    document.getElementById("modalCancelarBackdrop").classList.add("open");
-  }
-
-  function fecharModalCancelar() {
-    document.getElementById("modalCancelarBackdrop").classList.remove("open");
-    itemSelecionado = null;
-  }
-
-  async function confirmarReserva(e) {
-    e.preventDefault();
-    if (!itemSelecionado) return;
-
-    const btn = document.getElementById("btnSalvar");
-    btn.disabled = true;
-    btn.textContent = "Registrando...";
-
-    const payload = {
-      acao: "reservar",
-      aba: abaAtual,
-      id: itemSelecionado.id,
-      comprador: document.getElementById("inputComprador").value.trim(),
-      telefone: document.getElementById("inputTelefone").value.trim()
-    };
-
-    try {
-      const resp = await fetch(API_URL, {
-        method: "POST",
-        body: JSON.stringify(payload)
-      });
-      const resultado = await resp.json();
-
-      if (resultado.sucesso) {
-        alert(`Nome "${itemSelecionado.nomeRifa}" reservado com sucesso! Lembre-se de realizar o Pix de R$ 20,00.`);
-        fecharModal();
-        await carregarDados();
-      } else {
-        alert(resultado.erro || "Não foi possível reservar. Tente outro nome.");
-        fecharModal();
-        await carregarDados();
-      }
-    } catch (err) {
-      alert("Erro de conexão ao registrar. Tente novamente.");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Confirmar Reserva";
-    }
-  }
-
-  async function confirmarCancelamento(e) {
-    e.preventDefault();
-    if (!itemSelecionado) return;
-
-    const btn = document.getElementById("btnCancelarReserva");
-    btn.disabled = true;
-    btn.textContent = "Liberando...";
-
-    const payload = {
-      acao: "cancelar",
-      aba: abaAtual,
-      id: itemSelecionado.id,
-      codigo: document.getElementById("inputCodigoCancel").value.trim()
-    };
-
-    try {
-      const resp = await fetch(API_URL, {
-        method: "POST",
-        body: JSON.stringify(payload)
-      });
-      const resultado = await resp.json();
-
-      if (resultado.sucesso) {
-        alert(`A reserva de "${itemSelecionado.nomeRifa}" foi cancelada e o nome já está disponível novamente!`);
-        fecharModalCancelar();
-        await carregarDados();
-      } else {
-        alert(resultado.erro || "Não foi possível cancelar.");
-      }
-    } catch (err) {
-      alert("Erro de conexão ao cancelar. Tente novamente.");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Liberar Nome";
-    }
-  }
-
+  lancarConfetes();
   carregarDados();
 </script>
 </body>
