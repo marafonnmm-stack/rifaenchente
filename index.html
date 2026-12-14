@@ -102,22 +102,22 @@
       background: white;
       border: 1.5px solid #fcd34d;
       border-radius: 12px;
-      padding: 14px;
+      padding: 16px;
       text-align: center;
     }
     .winner-card .prize-label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--gold-dark);
     }
     .winner-card .person-name {
       display: block;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--text);
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .video-wrapper {
       max-width: 420px;
@@ -378,11 +378,11 @@
     <div class="modal-winners-list">
       <div class="modal-winner-row">
         <small>🎁 Prenda 1 • Air Fryer</small>
-        <strong id="modalGanhador1">Buscando ganhador(a)...</strong>
+        <strong>🎉 José Marafon Júnior</strong>
       </div>
       <div class="modal-winner-row">
         <small>🎁 Prenda 2 • Conjunto de Panelas</small>
-        <strong id="modalGanhador2">Buscando ganhador(a)...</strong>
+        <strong>🎉 Erika Marafon C. do Amaral</strong>
       </div>
     </div>
 
@@ -415,17 +415,15 @@
       </div>
 
       <div class="winner-drawn-name">Nome sorteado: <span>CRISTINA</span></div>
-//
-<div class="winners-grid">
+
+      <div class="winners-grid">
         <div class="winner-card">
           <span class="prize-label">🎁 Prenda 1 • Air Fryer</span>
-          <span class="person-name" id="bannerGanhador1">🎉 José Marafon Júnior</span>
-          <img src="assets/ganhador1.png" alt="Comprovante Prenda 1" style="width:100%; border-radius:8px; margin-top:10px; border:1px solid #fcd34d;" />
+          <span class="person-name">🎉 José Marafon Júnior</span>
         </div>
         <div class="winner-card">
           <span class="prize-label">🎁 Prenda 2 • Conjunto de Panelas</span>
-          <span class="person-name" id="bannerGanhador2">🎉 Erika Marafon C. do Amaral</span>
-          <img src="assets/ganhador2.png" alt="Comprovante Prenda 2" style="width:100%; border-radius:8px; margin-top:10px; border:1px solid #fcd34d;" />
+          <span class="person-name">🎉 Erika Marafon C. do Amaral</span>
         </div>
       </div>
 
@@ -510,19 +508,6 @@
     document.getElementById("appPrincipal").style.display = "block";
   }
 
-  function preencherGanhadores() {
-    const item1 = (dadosRifa.Prenda1 || []).find(i => i.nomeRifa.toLowerCase() === NOME_SORTEADO.toLowerCase());
-    const item2 = (dadosRifa.Prenda2 || []).find(i => i.nomeRifa.toLowerCase() === NOME_SORTEADO.toLowerCase());
-
-    const g1 = item1 && item1.comprador ? item1.comprador : "Não identificado";
-    const g2 = item2 && item2.comprador ? item2.comprador : "Não identificado";
-
-    document.getElementById("modalGanhador1").textContent = "🎉 " + g1;
-    document.getElementById("modalGanhador2").textContent = "🎉 " + g2;
-    document.getElementById("bannerGanhador1").textContent = "🎉 " + g1;
-    document.getElementById("bannerGanhador2").textContent = "🎉 " + g2;
-  }
-
   async function carregarDados() {
     document.getElementById("loader").style.display = "block";
     document.getElementById("gridNomes").innerHTML = "";
@@ -530,7 +515,6 @@
       const resp = await fetch(API_URL);
       dadosRifa = await resp.json();
       document.getElementById("loader").style.display = "none";
-      preencherGanhadores();
       renderizarCartela();
     } catch (err) {
       document.getElementById("loader").textContent = "Erro ao carregar a cartela. Atualize a página.";
@@ -560,6 +544,8 @@
 
     filtrados.forEach(item => {
       const ehGanhador = item.nomeRifa.toLowerCase() === NOME_SORTEADO.toLowerCase();
+      const nomeGanhadorAba = abaAtual === "Prenda1" ? "José Marafon Júnior" : "Erika Marafon C. do Amaral";
+
       const card = document.createElement("div");
       card.className = "name-card" + (ehGanhador ? " winner-highlight" : "");
 
@@ -570,7 +556,7 @@
       const spanStatus = document.createElement("span");
       spanStatus.className = "status-tag";
       spanStatus.textContent = ehGanhador
-        ? `GANHADOR(A): ${item.comprador}`
+        ? `GANHADOR(A): ${nomeGanhadorAba}`
         : `Por: ${item.comprador || "Reservado"}`;
 
       card.appendChild(spanNome);
